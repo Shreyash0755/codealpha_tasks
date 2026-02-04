@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Product Details</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <h1 class="logo">PrimeCart</h1>
+  <div class="nav-actions" id="navActions"></div>
+
+    <a href="../index.html">Home</a>
+    <a href="../pages/cart.html">Cart</a>
+    <div id="userAvatar"></div>
+
+  </div>
+</header>
+
+<main class="container product-page">
+  <div class="product-wrapper">
+
+    <div class="product-image">
+      <img src="https://via.placeholder.com/450" alt="Product">
+    </div>
+
+    <div class="product-info">
+      <h2>Premium Headphones</h2>
+      <p class="price">₹2,999</p>
+
+      <p class="description">
+        High-quality wireless headphones with noise cancellation,
+        long battery life, and premium sound clarity.
+      </p>
+
+      <button class="primary-btn" id="addToCartBtn">Add to Cart</button>
+
+<script src="../js/cart.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
+if (!id) {
+  alert("No product selected");
+  window.location.href = "../index.html";
+} else {
+  fetch(`http://localhost:5000/api/products/${id}`)
+    .then(res => res.json())
+    .then(p => {
+      document.querySelector(".product-info h2").innerText = p.name;
+      document.querySelector(".price").innerText = "₹" + p.price;
+      document.querySelector(".description").innerText = p.description;
+      document.querySelector(".product-image img").src = p.image;
+
+      document.getElementById("addToCartBtn").onclick = () =>
+        addToCart({
+          id: p._id,
+          name: p.name,
+          price: p.price,
+          image: p.image
+        });
+    });
+}
+
+</script>
+
+
+    </div>
+
+  </div>
+</main>
+<script src="../js/auth.js"></script>
+<script>
+  const avatarSlot = document.getElementById("userAvatar");
+
+  if (!avatarSlot) {
+    console.error("userAvatar div not found");
+  } else if (isLoggedIn()) {
+    const user = getUser();
+    const initials = user.name
+      .split(" ")
+      .map(n => n[0])
+      .join("")
+      .toUpperCase();
+
+    avatarSlot.innerHTML = `
+      <div class="user-menu">
+        <div class="avatar" onclick="toggleDropdown()">${initials}</div>
+        <div class="dropdown" id="userDropdown">
+          <div class="dropdown-user">${user.name}</div>
+          <a href="pages/orders.html">My Orders</a>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    `;
+  } else {
+    avatarSlot.innerHTML = `<a href="pages/login.html">Login</a>`;
+  }
+
+  function toggleDropdown() {
+    const dropdown = document.getElementById("userDropdown");
+    if (dropdown) {
+      dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const menu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("userDropdown");
+
+    if (menu && dropdown && !menu.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <h1 class="logo">PrimeCart</h1>
+  <div class="nav-actions" id="navActions"></div>
+
+    <a href="../index.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <div id="userAvatar"></div>
+
+  </div>
+</header>
+
+<main class="container auth-page">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+
+    <form>
+      <input
+  type="text"
+  id="name"
+  name="name"
+  placeholder="Name"
+  autocomplete="name"
+  required
+/>
+
+<input
+  type="email"
+  id="email"
+  name="email"
+  placeholder="Email"
+  autocomplete="email"
+  required
+/>
+
+<input
+  type="password"
+  id="password"
+  name="password"
+  placeholder="Password"
+  autocomplete="new-password"
+  required
+/>
+
+      <button class="primary-btn full">Register</button>
+    </form>
+
+    <p class="auth-text">
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+  </div>
+</main>
+<script>
+ const form = document.querySelector("form");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = form.querySelector('input[name="name"]').value;
+  const email = form.querySelector('input[name="email"]').value;
+  const password = form.querySelector('input[name="password"]').value;
+
+  const res = await fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password })
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    alert(data.message || "Registration failed");
+    return;
+  }
+
+  alert("Registration successful ✅");
+  window.location.href = "login.html";
+});
+
+</script>
+
+<script src="../js/auth.js"></script>
+<script>
+  const avatarSlot = document.getElementById("userAvatar");
+
+  if (!avatarSlot) {
+    console.error("userAvatar div not found");
+  } else if (isLoggedIn()) {
+    const user = getUser();
+    const initials = user.name
+      .split(" ")
+      .map(n => n[0])
+      .join("")
+      .toUpperCase();
+
+    avatarSlot.innerHTML = `
+      <div class="user-menu">
+        <div class="avatar" onclick="toggleDropdown()">${initials}</div>
+        <div class="dropdown" id="userDropdown">
+          <div class="dropdown-user">${user.name}</div>
+          <a href="pages/orders.html">My Orders</a>
+          <button onclick="logout()">Logout</button>
+        </div>
+      </div>
+    `;
+  } else {
+    avatarSlot.innerHTML = `<a href="pages/login.html">Login</a>`;
+  }
+
+  function toggleDropdown() {
+    const dropdown = document.getElementById("userDropdown");
+    if (dropdown) {
+      dropdown.style.display =
+        dropdown.style.display === "block" ? "none" : "block";
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const menu = document.querySelector(".user-menu");
+    const dropdown = document.getElementById("userDropdown");
+
+    if (menu && dropdown && !menu.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
