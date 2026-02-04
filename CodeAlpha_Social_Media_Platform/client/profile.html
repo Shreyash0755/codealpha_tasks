@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lumio • Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo" onclick="goHome()">Lumio</div>
+    <div class="nav-right">
+      <span class="avatar" id="nav-avatar"></span>
+    </div>
+  </nav>
+
+  <section class="profile-header">
+    <div class="avatar big" id="profile-avatar"></div>
+    <h2 id="profile-name"></h2>
+    <p class="username" id="profile-username"></p>
+
+    <div class="profile-stats">
+      <div>
+        <strong id="profile-post-count">0</strong>
+        <span>Posts</span>
+      </div>
+      <div>
+        <strong id="profile-follower-count">0</strong>
+        <span>Followers</span>
+      </div>
+      <div>
+        <strong id="profile-following-count">0</strong>
+        <span>Following</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="profile-posts" id="profile-posts"></main>
+
+  <script src="profile.js"></script>
+</body>
+</html>
